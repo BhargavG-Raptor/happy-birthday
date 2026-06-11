@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Our Friendship Journey - Mansvi & Jigna</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',Arial,sans-serif;
+  overflow-x:hidden;
+  background:linear-gradient(180deg,#ff8ecc 0%,#bfeeff 12%,#bff4aa 50%,#ffd3ec 78%,#39235d 100%);
+  color:#7e0b4e;
+}
+.header{
+  position:sticky;top:0;z-index:500;
+  height:76px;
+  background:linear-gradient(180deg,#ff9bd2,#ee2290);
+  border-bottom:5px solid #bd0069;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;
+  box-shadow:0 5px 20px rgba(0,0,0,.28);
+}
+.header h1{
+  font-family:'Fredoka',cursive;
+  color:white;
+  font-size:clamp(1.45rem,4.5vw,3rem);
+  text-shadow:0 4px 0 #a80061,0 8px 14px rgba(0,0,0,.25);
+  text-align:center;
+}
+.header .side{font-size:1.8rem;filter:drop-shadow(0 3px 2px #0005)}
+.header .hint{font-weight:900;color:white;text-shadow:0 2px 3px #0004}
+.map{
+  position:relative;
+  width:100%;
+  max-width:980px;
+  min-height:8200px;
+  margin:0 auto;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 3%,rgba(255,255,255,.8),transparent 8%),
+    linear-gradient(180deg,#caf3ff 0%,#bdf1b4 35%,#91d96a 60%,#ffcce9 82%,#48306d 100%);
+  box-shadow:0 0 70px rgba(0,0,0,.18);
+}
+.pathSvg{
+  position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;
+}
+.cloud{
+  position:absolute;z-index:3;background:white;border-radius:999px;opacity:.9;
+  width:140px;height:45px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.08));
+  animation:cloudMove linear infinite;
+}
+.cloud:before,.cloud:after{content:"";position:absolute;background:white;border-radius:50%}
+.cloud:before{width:62px;height:62px;left:22px;top:-30px}
+.cloud:after{width:46px;height:46px;left:78px;top:-20px}
+@keyframes cloudMove{from{transform:translateX(-260px)}to{transform:translateX(1200px)}}
+
+.floatDeco{
+  position:absolute;z-index:8;font-size:2.3rem;pointer-events:none;
+  animation:floaty 3.2s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(5deg)}}
+
+.scene{
+  position:absolute;
+  width:42%;
+  min-height:330px;
+  z-index:12;
+  transform:translateY(-50%);
+}
+.scene.left{left:3%}
+.scene.right{right:3%}
+.photo{
+  position:relative;
+  height:260px;
+  border-radius:30px;
+  overflow:hidden;
+  border:6px solid rgba(255,255,255,.9);
+  box-shadow:0 16px 35px rgba(77,0,47,.32), inset 0 0 0 3px rgba(255,255,255,.3);
+  background:#ffd6ec;
+}
+.photo:after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 45%,rgba(0,0,0,.1));
+  pointer-events:none;
+}
+.sceneTitle{
+  margin-top:10px;
+  background:rgba(255,255,255,.82);
+  border:3px solid rgba(255,105,180,.55);
+  border-radius:22px;
+  padding:10px 14px;
+  box-shadow:0 8px 18px rgba(0,0,0,.16);
+}
+.sceneTitle h2{
+  font-family:'Fredoka',cursive;
+  color:#c70073;
+  font-size:clamp(1.05rem,2.5vw,1.45rem);
+}
+.sceneTitle p{
+  margin-top:4px;
+  color:#6f0d47;
+  font-weight:800;
+  font-size:.92rem;
+  line-height:1.35;
+}
+.bg-sky{
+  position:absolute;inset:0;background:linear-gradient(180deg,#aeefff 0 45%,#9ee68a 45% 100%);
+}
+.bg-evening{
+  position:absolute;inset:0;background:linear-gradient(180deg,#ffb0de 0%,#ffd78e 42%,#9de272 42% 100%);
+}
+.bg-night{
+  position:absolute;inset:0;background:linear-gradient(180deg,#22235f 0%,#503089 48%,#7fc96a 48% 100%);
+}
+.bg-rain{
+  position:absolute;inset:0;background:linear-gradient(180deg,#8fd8ff 0%,#b7d8ee 48%,#86c96d 48% 100%);
+}
+.sun{position:absolute;right:24px;top:18px;width:52px;height:52px;background:#ffe66d;border-radius:50%;box-shadow:0 0 30px #ffd34a}
+.moon{position:absolute;right:28px;top:20px;width:52px;height:52px;background:#fff7c2;border-radius:50%;box-shadow:0 0 28px #fff}
+.hill{position:absolute;left:-10%;right:-10%;bottom:-15%;height:45%;background:#7ed56a;border-radius:50% 50% 0 0}
+.floor{position:absolute;left:0;right:0;bottom:0;height:32%;background:#7ad76c}
+.roadMini{position:absolute;left:-10%;right:-10%;bottom:0;height:34%;background:#f07cb9;clip-path:polygon(40% 0,60% 0,82% 100%,18% 100%);opacity:.65}
+.building{position:absolute;bottom:74px;left:28px;width:105px;height:86px;background:#fff3ba;border:4px solid #e7a65c;border-radius:12px 12px 0 0}
+.building:before{content:"";position:absolute;left:26px;top:-30px;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:30px solid #ff7aa8}
+.door{position:absolute;bottom:0;left:39px;width:28px;height:43px;background:#9b5b2b;border-radius:10px 10px 0 0}
+.window{position:absolute;width:22px;height:22px;background:#bfeeff;border:3px solid #fff;border-radius:6px}
+.w1{left:13px;top:20px}.w2{right:13px;top:20px}
+.tree{position:absolute;bottom:72px;right:36px;font-size:74px}
+.prop{position:absolute;font-size:clamp(28px,4.2vw,56px);filter:drop-shadow(0 5px 5px rgba(0,0,0,.18))}
+.p1{left:7%;top:12%}.p2{right:8%;top:20%}.p3{left:42%;bottom:18%}
+.rainLine{position:absolute;width:2px;height:34px;background:rgba(255,255,255,.65);animation:rain .85s linear infinite}
+@keyframes rain{from{transform:translateY(-20px)}to{transform:translateY(280px)}}
+.girls{
+  position:absolute;left:50%;bottom:28px;transform:translateX(-50%);
+  width:185px;height:155px;z-index:4;
+}
+.girl{
+  position:absolute;bottom:0;width:82px;height:142px;
+}
+.girl.jigna{left:13px}
+.girl.mansvi{right:13px}
+.head{
+  position:absolute;left:18px;top:3px;width:46px;height:46px;background:#f2b276;border-radius:50%;
+  border:3px solid rgba(117,60,30,.18);
+}
+.hair{
+  position:absolute;left:12px;top:-4px;width:58px;height:34px;background:#2b160f;border-radius:50% 50% 45% 45%;
+}
+.girl.mansvi .hair{background:#5b2c1e}
+.eye{position:absolute;top:22px;width:5px;height:5px;background:#222;border-radius:50%}
+.e1{left:31px}.e2{left:47px}
+.smile{position:absolute;left:34px;top:33px;width:18px;height:9px;border-bottom:3px solid #a01848;border-radius:0 0 18px 18px}
+.body{
+  position:absolute;left:16px;top:51px;width:50px;height:70px;border-radius:20px 20px 12px 12px;
+  background:#8b5cf6;
+}
+.girl.mansvi .body{background:#ff3b9c}
+.leg{position:absolute;top:116px;width:16px;height:28px;background:#3b2e5e;border-radius:8px}
+.l1{left:22px}.l2{left:45px}
+.arm{position:absolute;top:64px;width:14px;height:54px;background:#f2b276;border-radius:999px;transform-origin:top}
+.a1{left:5px;transform:rotate(24deg)}.a2{right:5px;transform:rotate(-24deg)}
+.pose-selfie .girl.jigna .a2,.pose-selfie .girl.mansvi .a1{transform:rotate(-105deg);top:58px}
+.pose-rain .girls:before{content:"☔";position:absolute;left:46px;top:-30px;font-size:82px;z-index:10}
+.pose-study .girls:after{content:"📚";position:absolute;left:63px;bottom:-6px;font-size:45px;z-index:10}
+.pose-pizza .girls:after{content:"🍕";position:absolute;left:66px;bottom:8px;font-size:42px;z-index:10}
+.pose-birthday .girls:after{content:"🎂";position:absolute;left:60px;bottom:0;font-size:52px;z-index:10}
+.pose-dream .girls:after{content:"🔭";position:absolute;left:66px;bottom:5px;font-size:40px;z-index:10}
+.pose-shopping .girls:after{content:"🛍️ 🛍️";position:absolute;left:38px;bottom:0;font-size:38px;z-index:10}
+.pose-classroom .photo:before{content:"ROOM 404";position:absolute;left:28px;top:52px;background:#fff;padding:8px 16px;border-radius:10px;border:3px solid #d46a96;font-family:'Fredoka';z-index:3}
+.pose-cafe .photo:before{content:"Cute Café";position:absolute;right:22px;top:34px;background:#fff3ba;padding:8px 16px;border-radius:999px;border:3px solid #df8b3e;font-family:'Fredoka';z-index:3}
+.pose-festival .photo:before{content:"🎆 🎪 🎵";position:absolute;left:50%;top:34px;transform:translateX(-50%);font-size:36px;z-index:3}
+.pose-finale .photo:before{content:"Mansvi ❤ Jigna";position:absolute;left:50%;top:30px;transform:translateX(-50%);font-size:24px;background:#fff;padding:8px 18px;border-radius:999px;border:3px solid #ff69b4;font-family:'Fredoka';z-index:3;color:#c60072}
+
+.node{
+  position:absolute;z-index:30;transform:translate(-50%,-50%);
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;
+}
+.nodeBubble{
+  width:70px;height:70px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 25%,#fff,#ff68b8,#c70073);
+  border:5px solid white;font-size:30px;
+  box-shadow:0 7px 0 #8f0052,0 13px 20px rgba(0,0,0,.28);
+}
+.node.current .nodeBubble{animation:glow 1.3s infinite}
+.node.done .nodeBubble{filter:saturate(.5) brightness(.7)}
+@keyframes glow{50%{box-shadow:0 0 0 12px rgba(255,255,255,.6),0 7px 0 #8f0052,0 0 38px gold}}
+.nodeLabel{
+  background:rgba(30,7,29,.7);color:#fff;border-radius:999px;padding:4px 10px;
+  font-family:'Fredoka';font-size:.75rem;white-space:nowrap;max-width:118px;overflow:hidden;text-overflow:ellipsis;
+}
+#scooter{
+  position:absolute;z-index:60;width:170px;height:125px;transform-origin:center 80%;pointer-events:none;
+}
+#scooter.riding{animation:bob 1.1s ease-in-out infinite}
+@keyframes bob{50%{margin-top:-8px}}
+.scooterSvg{width:170px;height:125px;overflow:visible;filter:drop-shadow(0 10px 12px rgba(0,0,0,.48))}
+.wheel{transform-box:fill-box;transform-origin:center}
+#scooter.riding .wheel{animation:spin .65s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.magic,.trail{position:absolute;z-index:55;pointer-events:none}
+.magic{font-size:24px;animation:magic 1.8s ease-out forwards}
+@keyframes magic{to{opacity:0;transform:translate(-85px,-80px) scale(1.6) rotate(25deg)}}
+.trail{width:60px;height:16px;border-radius:999px;background:linear-gradient(90deg,red,orange,yellow,lime,#3db4ff,#8b5cf6,#ff4ec8);box-shadow:0 0 16px white;animation:trail 1.1s forwards}
+@keyframes trail{to{opacity:0;transform:translate(-42px,-10px) scale(.25)}}
+.nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:700;background:linear-gradient(#ff69b4,#e0007a);
+  border-top:5px solid #b30064;display:flex;gap:18px;justify-content:center;align-items:center;padding:14px;
+  box-shadow:0 -6px 20px rgba(0,0,0,.32);
+}
+button{
+  font-family:'Fredoka';background:linear-gradient(#ff8fd0,#e91e86);color:#fff;border:3px solid rgba(255,255,255,.45);
+  border-radius:999px;padding:10px 30px;font-size:1.05rem;cursor:pointer;box-shadow:0 5px 0 #9b0059,0 10px 18px rgba(0,0,0,.25);
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.counter{font-family:'Fredoka';background:rgba(104,0,60,.75);color:white;padding:10px 22px;border-radius:999px;min-width:120px;text-align:center}
+.music{position:fixed;right:18px;bottom:92px;z-index:750;padding:8px 18px;font-size:.9rem}
+.overlay{
+  position:fixed;inset:0;z-index:1000;background:rgba(20,0,35,.78);display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:.25s;
+}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{
+  width:min(440px,94vw);text-align:center;background:linear-gradient(145deg,#fff,#ffe2f3);
+  border:5px solid #ff70bd;border-radius:30px;padding:30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.58);transform:scale(.88);transition:.25s;
+}
+.overlay.open .modal{transform:scale(1)}
+.modalIcon{font-size:4rem}.modalNum{font-weight:900;color:#d9007e;letter-spacing:.16em;font-size:.75rem}
+.modal h2{font-family:'Fredoka';color:#c0006e;font-size:1.8rem;margin:8px 0}
+.modal p{line-height:1.65;font-weight:800;color:#6e1047}
+.confetti{position:fixed;top:-30px;z-index:1200;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(115vh) rotate(760deg);opacity:.15}}
+@media(max-width:780px){
+  .header{height:62px;padding:0 8px}.header .hint{display:none}.header .side{font-size:1.1rem}
+  .map{min-height:7200px}
+  .scene{width:74%;left:13%!important;right:auto!important}
+  .photo{height:230px}
+  .nodeLabel{display:none}.nodeBubble{width:54px;height:54px;font-size:24px}
+  #scooter{width:130px;height:95px}.scooterSvg{width:130px;height:95px}
+  .nav{gap:8px;padding:10px 6px}button{padding:9px 14px;font-size:.9rem}.counter{padding:9px 12px;min-width:90px}
+}
+
+.closingPage{
+  position:absolute;
+  left:50%;
+  top:7700px;
+  transform:translateX(-50%);
+  width:min(860px,92%);
+  min-height:420px;
+  z-index:40;
+  border-radius:38px;
+  border:7px solid rgba(255,255,255,.95);
+  background:
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.95),transparent 22%),
+    radial-gradient(circle at 80% 10%,rgba(255,255,255,.65),transparent 25%),
+    linear-gradient(135deg,#ff6fbd,#ffb4dd 45%,#8b5cf6);
+  box-shadow:0 25px 70px rgba(64,0,62,.42);
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:34px;
+}
+.closingPage:before{
+  content:"🎈 🎂 🎁 🎉 💖 ✨ 🎊";
+  position:absolute;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:clamp(1.6rem,4vw,3.4rem);
+  white-space:nowrap;
+  filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));
+}
+.closingPage:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 12% 72%,rgba(255,255,255,.35),transparent 12%),
+    radial-gradient(circle at 86% 78%,rgba(255,255,255,.28),transparent 14%);
+  pointer-events:none;
+}
+.closingContent{
+  position:relative;
+  z-index:2;
+  margin-top:42px;
+}
+.bigBirthday{
+  font-family:'Fredoka',cursive;
+  font-size:clamp(3rem,8vw,7rem);
+  line-height:.95;
+  color:#fff;
+  text-shadow:
+    0 6px 0 #b8006c,
+    0 12px 22px rgba(0,0,0,.35);
+  animation:birthdayPop 1.5s ease-in-out infinite;
+}
+.fromJigna{
+  margin-top:22px;
+  font-family:'Fredoka',cursive;
+  font-size:clamp(1.6rem,4vw,3.2rem);
+  color:#fff8cc;
+  text-shadow:0 4px 0 #7d0b72,0 8px 16px rgba(0,0,0,.28);
+}
+.closingMsg{
+  margin:22px auto 0;
+  max-width:650px;
+  font-weight:900;
+  font-size:clamp(1rem,2vw,1.35rem);
+  line-height:1.65;
+  color:#fff;
+  text-shadow:0 2px 3px rgba(0,0,0,.28);
+}
+.closingGirls{
+  margin-top:22px;
+  font-size:clamp(3rem,7vw,6rem);
+  filter:drop-shadow(0 8px 8px rgba(0,0,0,.32));
+}
+@keyframes birthdayPop{
+  0%,100%{transform:scale(1) rotate(-1deg)}
+  50%{transform:scale(1.04) rotate(1deg)}
+}
+
+
+/* ---------- MOBILE RESPONSIVE FIXES ---------- */
+@media (max-width: 780px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .header {
+    height: 58px;
+    padding: 0 8px;
+  }
+
+  .header h1 {
+    font-size: clamp(1rem, 5.2vw, 1.45rem);
+    line-height: 1.05;
+  }
+
+  .header .side {
+    font-size: 1rem;
+  }
+
+  .header .hint {
+    display: none;
+  }
+
+  .map {
+    width: 100%;
+    max-width: 100%;
+    min-height: 8200px;
+    overflow: hidden;
+  }
+
+  .scene {
+    width: min(84vw, 330px);
+    left: 8vw !important;
+    right: auto !important;
+    min-height: 280px;
+    z-index: 12;
+  }
+
+  .photo {
+    height: 215px;
+    border-radius: 24px;
+    border-width: 5px;
+  }
+
+  .sceneTitle {
+    padding: 8px 11px;
+    border-radius: 18px;
+  }
+
+  .sceneTitle h2 {
+    font-size: 1rem;
+  }
+
+  .sceneTitle p {
+    font-size: .78rem;
+    line-height: 1.3;
+  }
+
+  .girls {
+    width: 150px;
+    height: 130px;
+    bottom: 20px;
+  }
+
+  .girl {
+    transform: scale(.82);
+    transform-origin: bottom center;
+  }
+
+  .girl.jigna {
+    left: 2px;
+  }
+
+  .girl.mansvi {
+    right: 2px;
+  }
+
+  .building {
+    transform: scale(.82);
+    transform-origin: bottom left;
+  }
+
+  .tree {
+    font-size: 54px;
+    right: 18px;
+    bottom: 58px;
+  }
+
+  .prop {
+    font-size: 32px;
+  }
+
+  .node {
+    z-index: 45;
+  }
+
+  .nodeBubble {
+    width: 52px;
+    height: 52px;
+    font-size: 23px;
+    border-width: 4px;
+    box-shadow: 0 5px 0 #8f0052, 0 9px 14px rgba(0,0,0,.24);
+  }
+
+  .nodeLabel {
+    display: none;
+  }
+
+  #scooter {
+    width: 122px;
+    height: 90px;
+    z-index: 80;
+  }
+
+  .scooterSvg {
+    width: 122px;
+    height: 90px;
+  }
+
+  .pathSvg {
+    z-index: 5;
+  }
+
+  .nav {
+    gap: 6px;
+    padding: 9px 5px;
+    flex-wrap: nowrap;
+  }
+
+  button {
+    padding: 8px 10px;
+    font-size: .78rem;
+    border-width: 2px;
+  }
+
+  .counter {
+    min-width: 82px;
+    padding: 8px 8px;
+    font-size: .78rem;
+  }
+
+  .music {
+    right: 8px;
+    bottom: 72px;
+    padding: 7px 10px;
+    font-size: .72rem;
+  }
+
+  #birthdayBtn {
+    padding: 8px 9px;
+    font-size: .72rem;
+  }
+
+  .closingPage {
+    top: 7600px;
+    width: 92%;
+    min-height: 360px;
+    padding: 24px 16px;
+  }
+
+  .bigBirthday {
+    font-size: clamp(2.6rem, 12vw, 4.2rem);
+  }
+
+  .fromJigna {
+    font-size: clamp(1.25rem, 6vw, 2rem);
+  }
+
+  .closingMsg {
+    font-size: .9rem;
+  }
+}
+
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="side">❤️❤️❤️</div>
+  <h1>🎂 Our Friendship Journey</h1>
+  <div class="hint">Mansvi & Jigna ✨</div>
+</header>
+
+<main class="map" id="map">
+  <svg id="pathSvg" class="pathSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="cloud" style="top:160px;animation-duration:35s"></div>
+  <div class="cloud" style="top:1050px;animation-duration:48s;animation-delay:-15s"></div>
+  <div class="cloud" style="top:2300px;animation-duration:44s;animation-delay:-22s"></div>
+  <div class="cloud" style="top:4200px;animation-duration:55s;animation-delay:-10s"></div>
+  <div class="cloud" style="top:6100px;animation-duration:40s;animation-delay:-7s"></div>
+
+  <div class="floatDeco" style="left:3%;top:420px">🌸</div>
+  <div class="floatDeco" style="right:4%;top:980px;animation-delay:.4s">🎈</div>
+  <div class="floatDeco" style="left:4%;top:1760px;animation-delay:.9s">🦋</div>
+  <div class="floatDeco" style="right:4%;top:2680px;animation-delay:.2s">🌈</div>
+  <div class="floatDeco" style="left:5%;top:3800px;animation-delay:1.2s">⭐</div>
+  <div class="floatDeco" style="right:5%;top:5200px;animation-delay:.7s">🎆</div>
+  <div class="floatDeco" style="left:5%;top:6600px;animation-delay:.1s">💖</div>
+
+  <div id="scenes"></div>
+  <div id="nodes"></div>
+
+
+  <section class="closingPage" id="closingPage" style="display:none;">
+    <div class="closingContent">
+      <div class="bigBirthday">HAPPY<br>BIRTHDAY</div>
+      <div class="fromJigna">Mansvi 💖 from Jigna</div>
+      <p class="closingMsg">
+        May your day be full of smiles, love, cake, surprises, and beautiful memories.
+        Thank you for being such a special friend. This friendship journey is for you.
+      </p>
+      <div class="closingGirls">👭 🎂 🎈 💖</div>
+    </div>
+  </section>
+
+  <div id="scooter">
+    <svg class="scooterSvg" viewBox="0 0 280 205">
+      <defs>
+        <linearGradient id="vespaPink" x1="0" x2="1">
+          <stop offset="0%" stop-color="#ff40a3"/>
+          <stop offset="50%" stop-color="#ff8dd0"/>
+          <stop offset="100%" stop-color="#d9007e"/>
+        </linearGradient>
+        <linearGradient id="chrome" x1="0" x2="1">
+          <stop offset="0%" stop-color="#f8f8f8"/><stop offset="45%" stop-color="#9ea3aa"/><stop offset="100%" stop-color="#ffffff"/>
+        </linearGradient>
+      </defs>
+      <text x="14" y="58" font-size="36">🎈</text><text x="30" y="36" font-size="30">🎈</text><text x="50" y="57" font-size="31">🎈</text>
+      <line x1="35" y1="62" x2="70" y2="112" stroke="#9e005e" stroke-width="2"/><line x1="48" y1="62" x2="70" y2="112" stroke="#9e005e" stroke-width="2"/>
+      <rect x="48" y="108" width="48" height="34" rx="8" fill="#b8793e" stroke="#774817" stroke-width="3"/><text x="58" y="133" font-size="23">🎂</text>
+      <path d="M56 128 C68 84 112 66 176 70 C224 73 250 99 245 130 L220 130 C214 108 193 96 166 96 L102 96 C80 98 64 109 60 130 Z" fill="url(#vespaPink)" stroke="#86004c" stroke-width="5"/>
+      <path d="M84 87 C105 64 153 58 197 72 L178 95 C141 86 111 87 84 105 Z" fill="#ffa2d9" stroke="#b90069" stroke-width="3"/>
+      <path d="M66 124 L234 124" stroke="white" stroke-width="5" opacity=".62"/><rect x="95" y="70" width="75" height="16" rx="8" fill="#3e172e"/>
+      <path d="M192 69 L213 34 L228 36 L216 96" fill="none" stroke="#8b1558" stroke-width="8" stroke-linecap="round"/><path d="M208 35 L248 35" stroke="#5d123b" stroke-width="9" stroke-linecap="round"/>
+      <path d="M215 47 L233 22 L248 25 L235 61 Z" fill="#d5f7ff" stroke="white" stroke-width="3" opacity=".78"/><ellipse cx="252" cy="111" rx="13" ry="10" fill="#fff7aa" stroke="#e2a500" stroke-width="3"/>
+      <path d="M60 121 Q31 126 20 112" stroke="#696969" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="63" y="137" width="44" height="14" rx="7" fill="url(#chrome)" opacity=".86"/>
+      <text x="86" y="116" font-size="18" fill="#fff" font-weight="900">Besties</text>
+      <g class="wheel"><circle cx="75" cy="146" r="33" fill="#202832"/><circle cx="75" cy="146" r="24" fill="#626b76"/><circle cx="75" cy="146" r="15" fill="#2d343b"/><circle cx="75" cy="146" r="7" fill="#f4f4f4"/><circle cx="75" cy="146" r="27" fill="none" stroke="#f0f0f0" stroke-width="3"/><path d="M75 113 L75 179 M42 146 L108 146 M52 123 L98 169 M98 123 L52 169" stroke="#d0d4d8" stroke-width="3"/></g>
+      <g class="wheel"><circle cx="223" cy="146" r="31" fill="#202832"/><circle cx="223" cy="146" r="22" fill="#626b76"/><circle cx="223" cy="146" r="13" fill="#2d343b"/><circle cx="223" cy="146" r="6" fill="#f4f4f4"/><circle cx="223" cy="146" r="25" fill="none" stroke="#f0f0f0" stroke-width="3"/><path d="M223 115 L223 177 M192 146 L254 146 M201 124 L245 168 M245 124 L201 168" stroke="#d0d4d8" stroke-width="3"/></g>
+      <g transform="translate(90 20)"><circle cx="26" cy="30" r="21" fill="#f1b67d"/><path d="M5 32 C9 5 45 5 50 31 C38 16 18 16 5 32 Z" fill="#21120d"/><circle cx="19" cy="30" r="2.6" fill="#252525"/><circle cx="33" cy="30" r="2.6" fill="#252525"/><path d="M20 40 Q27 47 35 40" stroke="#9b1b42" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 51 L43 51 Q51 53 51 64 L51 100 L13 100 L13 64 Q13 53 21 51 Z" fill="#8657ff"/><text x="4" y="20" font-size="25">💜</text></g>
+      <g transform="translate(138 13)"><circle cx="26" cy="30" r="21" fill="#f3b575"/><path d="M5 32 C9 6 45 6 51 32 C40 16 18 15 5 32 Z" fill="#5a2e1f"/><circle cx="19" cy="30" r="2.6" fill="#252525"/><circle cx="33" cy="30" r="2.6" fill="#252525"/><path d="M19 40 Q26 47 36 40" stroke="#9b1b42" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 51 L44 51 Q52 54 52 65 L52 102 L13 102 L13 65 Q13 54 21 51 Z" fill="#ff2f93"/><path d="M48 65 L71 57" stroke="#f3b575" stroke-width="7" stroke-linecap="round"/><text x="4" y="20" font-size="25">💖</text></g>
+    </svg>
+  </div>
+</main>
+
+<button class="music" id="musicBtn">🎵 Music</button>
+<div class="nav">
+  <button id="prevBtn">◀ Prev</button>
+  <div class="counter" id="counter">Stop 1 / 15</div>
+  <button id="nextBtn">Next ▶</button><button id="birthdayBtn" style="display:none;">🎂 Final Surprise</button>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modalIcon" id="modalIcon">💖</div>
+    <div class="modalNum" id="modalNum">Memory 01</div>
+    <h2 id="modalTitle">Title</h2>
+    <p id="modalText">Text</p>
+    <button id="closeModal">Keep Going ✨</button>
+  </div>
+</div>
+
+<script>
+const scenes = [{"icon": "🎓", "title": "First Day at College", "text": "Mansvi and Jigna walking through campus with backpacks.", "kind": "campus", "prop1": "🏫", "prop2": "🌸", "prop3": "🎒"}, {"icon": "😂", "title": "Classroom Chaos", "text": "Both looking at the wrong classroom door and laughing.", "kind": "classroom", "prop1": "🚪", "prop2": "📋", "prop3": "❓"}, {"icon": "📚", "title": "Study Session", "text": "Sitting together in the library with books and notes.", "kind": "library", "prop1": "📚", "prop2": "📝", "prop3": "☕"}, {"icon": "🍔", "title": "Lunch Break", "text": "Sharing food under a tree and talking nonstop.", "kind": "lunch", "prop1": "🌳", "prop2": "🍔", "prop3": "🥤"}, {"icon": "🤳", "title": "First Selfie", "text": "Taking a cute selfie with peace signs.", "kind": "selfie", "prop1": "📱", "prop2": "✌️", "prop3": "💖"}, {"icon": "☕", "title": "Coffee Talk", "text": "Sitting in a cosy café with coffee cups.", "kind": "cafe", "prop1": "☕", "prop2": "🍰", "prop3": "🪟"}, {"icon": "☔", "title": "Rainy Day", "text": "Sharing a pink umbrella and laughing in the rain.", "kind": "rain", "prop1": "☔", "prop2": "🌧️", "prop3": "🌈"}, {"icon": "🍕", "title": "Pizza Night", "text": "Eating pizza at a neon café with fairy lights.", "kind": "pizza", "prop1": "🍕", "prop2": "💡", "prop3": "🌃"}, {"icon": "🎉", "title": "College Festival", "text": "Dancing together with stage lights and fireworks.", "kind": "festival", "prop1": "🎪", "prop2": "🎆", "prop3": "🎵"}, {"icon": "😵", "title": "Exam Week", "text": "Surrounded by books, sticky notes and exam panic.", "kind": "exam", "prop1": "📖", "prop2": "🧠", "prop3": "⏰"}, {"icon": "🛍️", "title": "Shopping Day", "text": "Walking together with shopping bags and smiles.", "kind": "shopping", "prop1": "🛍️", "prop2": "👗", "prop3": "💄"}, {"icon": "✨", "title": "Future Dreams", "text": "Sitting on a hill looking at stars and dreams.", "kind": "dreams", "prop1": "🌙", "prop2": "⭐", "prop3": "🔭"}, {"icon": "🎈", "title": "Birthday Prep", "text": "Decorating balloons, gifts and birthday ribbons.", "kind": "prep", "prop1": "🎈", "prop2": "🎁", "prop3": "🎀"}, {"icon": "🎂", "title": "Mansvi's Birthday", "text": "Cutting cake together with candles and confetti.", "kind": "birthday", "prop1": "🎂", "prop2": "🕯️", "prop3": "🎊"}, {"icon": "❤️", "title": "Forever Best Friends", "text": "Standing together in a magical friendship garden.", "kind": "finale", "prop1": "🏰", "prop2": "💖", "prop3": "🌟"}];
+const MAP_W = 980;
+const MAP_H = 8200;
+
+function mapScaleX(){
+  return map.clientWidth / MAP_W;
+}
+
+function mapScaleY(){
+  return map.offsetHeight / MAP_H;
+}
+
+function sx(v){
+  return v * mapScaleX();
+}
+
+function sy(v){
+  return v * mapScaleY();
+}
+
+function scooterOffsetX(){
+  return scooter.offsetWidth ? scooter.offsetWidth * 0.50 : 65;
+}
+
+function scooterOffsetY(){
+  return scooter.offsetHeight ? scooter.offsetHeight * 0.88 : 85;
+}
+const waypoints = [
+  [505,260],[660,760],[520,1220],[340,1680],[505,2140],
+  [675,2600],[520,3060],[325,3520],[505,3980],[675,4440],
+  [525,4900],[335,5360],[505,5820],[670,6280],[505,7000]
+];
+
+let current = 0;
+let riding = false;
+let audioCtx = null, osc = null, gain = null, music = false;
+
+const map = document.getElementById("map");
+const scenesBox = document.getElementById("scenes");
+const nodesBox = document.getElementById("nodes");
+const scooter = document.getElementById("scooter");
+const pathSvg = document.getElementById("pathSvg");
+
+function buildPath(){
+  pathSvg.setAttribute("viewBox",`0 0 ${MAP_W} ${MAP_H}`);
+  pathSvg.setAttribute("preserveAspectRatio","none");
+  pathSvg.style.height = MAP_H + "px";
+  const d = catmull(waypoints);
+  pathSvg.innerHTML = `
+    <defs>
+      <pattern id="roadCandy" patternUnits="userSpaceOnUse" width="34" height="34" patternTransform="rotate(45)">
+        <rect width="34" height="34" fill="#ff4fa7"/>
+        <rect width="17" height="34" fill="white" opacity=".58"/>
+      </pattern>
+    </defs>
+    <path d="${d}" stroke="rgba(0,0,0,.18)" stroke-width="86" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 8)"/>
+    <path d="${d}" stroke="#a80061" stroke-width="84" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" stroke="#fff" stroke-width="72" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="motionPath" d="${d}" stroke="url(#roadCandy)" stroke-width="62" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" stroke="rgba(255,255,255,.28)" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" stroke="rgba(255,255,255,.35)" stroke-width="7" stroke-dasharray="26 34" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  `;
+}
+function catmull(pts,t=.52){
+  let d=`M ${pts[0][0]} ${pts[0][1]} `;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[Math.max(i-1,0)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(i+2,pts.length-1)];
+    const cp1x=p1[0]+(p2[0]-p0[0])*t/3, cp1y=p1[1]+(p2[1]-p0[1])*t/3;
+    const cp2x=p2[0]-(p3[0]-p1[0])*t/3, cp2y=p2[1]-(p3[1]-p1[1])*t/3;
+    d+=`C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2[0]} ${p2[1]} `;
+  }
+  return d;
+}
+function buildScenes(){
+  scenes.forEach((s,i)=>{
+    const y = waypoints[i][1];
+    const side = i%2===0 ? "left" : "right";
+    const bg = s.kind==="festival"||s.kind==="pizza"||s.kind==="dreams"||s.kind==="finale" ? "bg-night" : s.kind==="rain" ? "bg-rain" : i>10 ? "bg-evening" : "bg-sky";
+    const pose = "pose-"+s.kind;
+    const scene = document.createElement("section");
+    scene.className = `scene ${side} ${pose}`;
+    scene.style.top = sy(y) + "px";
+    scene.innerHTML = `
+      <div class="photo">
+        <div class="${bg}"></div>
+        <div class="sun"></div>
+        ${bg==="bg-night" ? '<div class="moon"></div>' : ''}
+        <div class="hill"></div><div class="floor"></div><div class="roadMini"></div>
+        <div class="building"><div class="door"></div><div class="window w1"></div><div class="window w2"></div></div>
+        <div class="tree">🌳</div>
+        <div class="prop p1">${s.prop1}</div>
+        <div class="prop p2">${s.prop2}</div>
+        <div class="prop p3">${s.prop3}</div>
+        ${s.kind==="rain" ? rainLines() : ""}
+        <div class="girls">
+          <div class="girl jigna"><div class="hair"></div><div class="head"><div class="eye e1"></div><div class="eye e2"></div><div class="smile"></div></div><div class="body"></div><div class="arm a1"></div><div class="arm a2"></div><div class="leg l1"></div><div class="leg l2"></div></div>
+          <div class="girl mansvi"><div class="hair"></div><div class="head"><div class="eye e1"></div><div class="eye e2"></div><div class="smile"></div></div><div class="body"></div><div class="arm a1"></div><div class="arm a2"></div><div class="leg l1"></div><div class="leg l2"></div></div>
+        </div>
+      </div>
+      <div class="sceneTitle"><h2>${s.icon} ${s.title}</h2><p>${s.text}</p></div>
+    `;
+    scenesBox.appendChild(scene);
+  });
+}
+function rainLines(){
+  let out="";
+  for(let i=0;i<26;i++){
+    out+=`<div class="rainLine" style="left:${Math.random()*100}%;top:${Math.random()*90}%;animation-delay:${Math.random()}s"></div>`;
+  }
+  return out;
+}
+function buildNodes(){
+  scenes.forEach((s,i)=>{
+    const [x,y]=waypoints[i];
+    const n=document.createElement("div");
+    n.className="node";
+    n.id="node-"+i;
+    n.style.left=sx(x)+"px";n.style.top=sy(y)+"px";
+    n.innerHTML=`<div class="nodeBubble">${s.icon}</div><div class="nodeLabel">${String(i+1).padStart(2,"0")} · ${s.title}</div>`;
+    n.addEventListener("click",()=>{ if(!riding){ rideTo(i); }});
+    nodesBox.appendChild(n);
+  });
+}
+function placeScooter(i, from=i>0?i-1:i+1){
+  const [rawX,rawY]=waypoints[i];
+  const [rawFx,rawFy]=waypoints[from] || waypoints[i];
+  const x=sx(rawX), y=sy(rawY);
+  const fx=sx(rawFx), fy=sy(rawFy);
+  const dx=x-fx, dy=y-fy;
+  const ang=Math.atan2(dy,dx)*180/Math.PI;
+  const flip=dx<0;
+  const tilt=Math.max(-14,Math.min(14,flip?-ang:ang));
+  scooter.style.left=(x-scooterOffsetX())+"px";
+  scooter.style.top=(y-scooterOffsetY())+"px";
+  scooter.style.transform=`scaleX(${flip?-1:1}) rotate(${tilt}deg)`;
+}
+function rideTo(next){
+  if(riding || next<0 || next>=scenes.length) return;
+  if(next===current){openModal(next);return;}
+  const from=current;
+  const [rawSx,rawSy]=waypoints[from], [rawEx,rawEy]=waypoints[next];
+  const startX=sx(rawSx), startY=sy(rawSy), endX=sx(rawEx), endY=sy(rawEy);
+  const dx=endX-startX, dy=endY-startY;
+  const ang=Math.atan2(dy,dx)*180/Math.PI;
+  const flip=dx<0;
+  const tilt=Math.max(-14,Math.min(14,flip?-ang:ang));
+  current=next; riding=true; updateUI(); scooter.classList.add("riding");
+  const start=performance.now();
+  const duration=Math.max(5200,Math.min(8500,Math.hypot(dx,dy)*10));
+  const magicTimer=setInterval(spawnMagic,190);
+  function frame(now){
+    const raw=Math.min((now-start)/duration,1);
+    const p=.5-Math.cos(raw*Math.PI)/2;
+    const x=startX+(endX-startX)*p, y=startY+(endY-startY)*p;
+    scooter.style.left=(x-scooterOffsetX())+"px";
+    scooter.style.top=(y-scooterOffsetY())+"px";
+    scooter.style.transform=`scaleX(${flip?-1:1}) rotate(${tilt}deg)`;
+    if(Math.random()<.12) window.scrollTo({top:Math.max(0,y-innerHeight*.45),behavior:"smooth"});
+    if(raw<1) requestAnimationFrame(frame);
+    else{
+      clearInterval(magicTimer); scooter.classList.remove("riding"); riding=false;
+      placeScooter(next,from); updateUI(); openModal(next);
+      if(next===scenes.length-1){ confetti(); setTimeout(()=>document.getElementById("closingPage").scrollIntoView({behavior:"smooth",block:"center"}),900); }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+function spawnMagic(){
+  const m=document.createElement("div");
+  m.className="magic";m.textContent=["❤️","💖","✨","⭐","🌸","🎈"][Math.floor(Math.random()*6)];
+  m.style.left=(parseFloat(scooter.style.left)+scooter.offsetWidth*.32+Math.random()*22)+"px";
+  m.style.top=(parseFloat(scooter.style.top)+scooter.offsetHeight*.58+Math.random()*15)+"px";
+  map.appendChild(m);setTimeout(()=>m.remove(),1800);
+  const t=document.createElement("div");t.className="trail";
+  t.style.left=(parseFloat(scooter.style.left)+scooter.offsetWidth*.20)+"px";t.style.top=(parseFloat(scooter.style.top)+scooter.offsetHeight*.78)+"px";
+  map.appendChild(t);setTimeout(()=>t.remove(),1200);
+}
+function updateUI(){
+  document.getElementById("counter").textContent=`Stop ${current+1} / ${scenes.length}`;
+  document.getElementById("prevBtn").disabled=current===0||riding;
+  document.getElementById("nextBtn").disabled=current===scenes.length-1||riding;
+  const b=document.getElementById("birthdayBtn");
+  b.style.display=(current===scenes.length-1 && !riding) ? "inline-block" : "none";
+  scenes.forEach((_,i)=>{
+    const n=document.getElementById("node-"+i);
+    n.classList.toggle("current",i===current);
+    n.classList.toggle("done",i<current);
+  });
+}
+function openModal(i){
+  const s=scenes[i];
+  document.getElementById("modalIcon").textContent=s.icon;
+  document.getElementById("modalNum").textContent=`Memory ${String(i+1).padStart(2,"0")}`;
+  document.getElementById("modalTitle").textContent=s.title;
+  document.getElementById("modalText").textContent=s.text;
+  document.getElementById("overlay").classList.add("open");
+}
+function closeModal(){document.getElementById("overlay").classList.remove("open")}
+function confetti(){
+  for(let i=0;i<180;i++){
+    const c=document.createElement("div");c.className="confetti";c.textContent=["🎉","💖","🎂","✨","⭐","🌸"][i%6];
+    c.style.left=Math.random()*100+"vw";c.style.fontSize=(14+Math.random()*24)+"px";c.style.animationDuration=(3+Math.random()*4.5)+"s";
+    document.body.appendChild(c);setTimeout(()=>c.remove(),8500);
+  }
+}
+function toggleMusic(){
+  const btn=document.getElementById("musicBtn");
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(!music){osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=392;gain.gain.value=.028;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();music=true;btn.textContent="🔇 Stop";}
+  else{osc.stop();music=false;btn.textContent="🎵 Music";}
+}
+document.getElementById("prevBtn").onclick=()=>rideTo(current-1);
+document.getElementById("nextBtn").onclick=()=>rideTo(current+1);
+document.getElementById("closeModal").onclick=closeModal;
+document.getElementById("overlay").onclick=e=>{if(e.target.id==="overlay")closeModal()};
+document.getElementById("musicBtn").onclick=toggleMusic;
+
+document.getElementById("birthdayBtn").onclick=()=>{
+  const p=document.getElementById("closingPage");
+  p.style.display="grid";
+  p.scrollIntoView({behavior:"smooth",block:"center"});
+  confetti();
+};
+
+buildPath(); buildScenes(); buildNodes(); placeScooter(0,1); updateUI();
+
+window.addEventListener("resize",()=>{
+  nodesBox.innerHTML="";
+  scenesBox.innerHTML="";
+  buildScenes();
+  buildNodes();
+  placeScooter(current, current>0 ? current-1 : 1);
+  updateUI();
+});
+
+setTimeout(()=>window.scrollTo({top:0,behavior:"smooth"}),100);
+</script>
+</body>
+</html>
